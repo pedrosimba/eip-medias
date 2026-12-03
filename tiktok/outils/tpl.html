@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>
+@font-face{font-family:Lora;src:url(file:///usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf)}
+@font-face{font-family:Pop;src:url(file:///usr/share/fonts/truetype/google-fonts/Poppins-Regular.ttf)}
+@font-face{font-family:Pop;font-weight:700;src:url(file:///usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Pop;position:relative}
+.frame{position:absolute;inset:38px;border:2px solid var(--line);border-radius:30px}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--acc);opacity:0;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.7;transform:scale(1)}}
+.wrap{position:absolute;left:90px;right:180px;top:170px}
+.brand{display:flex;align-items:center;gap:22px;opacity:0;animation:up .8s ease-out .1s forwards}
+.brand svg{width:92px;height:92px}
+.brand .bn{font-family:Lora;font-size:46px;font-weight:600;color:var(--txt);letter-spacing:1px}
+.kick{margin-top:56px;font-size:30px;letter-spacing:7px;text-transform:uppercase;color:var(--acc);font-weight:700;opacity:0;animation:up .7s ease-out .4s forwards}
+h1{margin-top:18px;font-family:Lora;font-weight:700;font-size:84px;line-height:1.1;color:var(--txt)}
+h1 span{display:inline-block;opacity:0;transform:translateY(30px);animation:up .55s ease-out forwards}
+.sub{margin-top:34px;font-size:40px;line-height:1.38;color:var(--txt2);opacity:0;animation:up .8s ease-out forwards}
+.sub b{color:var(--acc);font-weight:700}
+.chips{margin-top:30px}
+.chip{display:inline-block;border:2px solid var(--acc);color:var(--txt);border-radius:60px;padding:12px 28px;font-size:30px;margin:0 12px 14px 0;opacity:0;transform:scale(.6);animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards}
+.qrzone{position:absolute;left:90px;right:180px;top:1190px;display:flex;align-items:center;gap:40px}
+.card{flex-shrink:0;position:relative;overflow:hidden;padding:22px;background:#fff;border-radius:28px;box-shadow:0 0 0 4px var(--acc),0 0 60px var(--glow);opacity:0;transform:scale(.8);animation:pop .8s cubic-bezier(.3,1.4,.5,1) forwards}
+.card img{width:300px;height:300px;display:block}
+.shine{position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);animation:sh 2.4s ease-in-out infinite}
+@keyframes sh{0%{left:-60%}60%,100%{left:130%}}
+.cta{opacity:0;animation:up .8s ease-out forwards}
+.cta .c1{font-size:44px;font-weight:700;color:var(--txt);line-height:1.2}
+.cta .c2{margin-top:14px;font-size:28px;color:var(--txt2)}
+.cta .arrow{display:inline-block;font-size:60px;color:var(--acc);animation:nud 1s ease-in-out infinite alternate}
+@keyframes nud{to{transform:translateX(-14px)}}
+.ex{position:absolute;right:190px;top:190px;background:var(--acc);color:var(--bg1);font-weight:700;font-size:26px;padding:8px 20px;border-radius:30px;opacity:0;animation:up .6s ease-out .3s forwards}
+.foot{position:absolute;left:90px;right:180px;top:1560px;font-size:26px;color:var(--txt2);opacity:0;animation:up .8s ease-out forwards}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes pop{to{opacity:1;transform:none}}
+</style></head><body>
+<div class="frame"></div><div id="sp"></div><div id="root"></div>
+<script>
+const T={
+ squad:{bg1:'#0B3C47',bg2:'#125A68',txt:'#FFF8EC',txt2:'#D7ECEF',acc:'#F2A541',line:'rgba(242,165,65,.4)',glow:'rgba(242,165,65,.35)',name:'Squad Révision Maths CEB',ic:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#F2A541"/><text x="50" y="66" font-size="46" text-anchor="middle" fill="#0B3C47" font-family="Pop" font-weight="700">÷×</text></svg>`},
+ gusta:{bg1:'#10233F',bg2:'#1C3A5E',txt:'#FBF6EA',txt2:'#D9E2EC',acc:'#E9C46A',line:'rgba(233,196,106,.4)',glow:'rgba(233,196,106,.35)',name:'Gustavita Coach',ic:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#10233F" stroke="#E9C46A" stroke-width="4"/><text x="50" y="68" font-size="52" text-anchor="middle" fill="#E9C46A" font-family="Lora" font-weight="700">G</text></svg>`},
+ rdv:{bg1:'#17122A',bg2:'#2A1E3F',txt:'#F7F1E3',txt2:'#DCD3E6',acc:'#C9A961',line:'rgba(201,169,97,.4)',glow:'rgba(201,169,97,.35)',name:'RDV Bons Plans',ic:`<svg viewBox="0 0 100 100"><path d="M50 4l9 7 11-2 5 10 10 5-2 11 7 9-7 9 2 11-10 5-5 10-11-2-9 7-9-7-11 2-5-10-10-5 2-11-7-9 7-9-2-11 10-5 5-10 11 2z" fill="#7B1E2B"/><circle cx="50" cy="50" r="24" fill="none" stroke="#C9A961" stroke-width="4"/><path d="M50 36v15l9 6" stroke="#C9A961" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`},
+ agaspi:{bg1:'#F7F1E3',bg2:'#EFE5CF',txt:'#24391F',txt2:'#4A5D3F',acc:'#B08A3E',line:'rgba(176,138,62,.5)',glow:'rgba(176,138,62,.3)',name:'Anti-Gaspi du Coin',ic:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FBF7EC" stroke="#B08A3E" stroke-width="4"/><path d="M50 78V40" stroke="#4A6B2F" stroke-width="5"/><ellipse cx="50" cy="32" rx="9" ry="15" fill="#5E8A3A"/><ellipse cx="36" cy="52" rx="13" ry="7" fill="#5E8A3A" transform="rotate(-25 36 52)"/><ellipse cx="64" cy="52" rx="13" ry="7" fill="#5E8A3A" transform="rotate(25 64 52)"/></svg>`},
+ elya:{bg1:'#0F1B33',bg2:'#1A2B4D',txt:'#F7F1E3',txt2:'#D9DEE8',acc:'#C9A961',line:'rgba(201,169,97,.4)',glow:'rgba(201,169,97,.35)',name:'Elya',ic:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#0F1B33" stroke="#C9A961" stroke-width="3"/><path d="M26 50L50 30L74 50V74H26Z" fill="#F7F1E3"/><path d="M50 68C36 58 38 46 46 46C49 46 50 49 50 51C50 49 51 46 54 46C62 46 64 58 50 68Z" fill="#C9A961"/></svg>`}
+};
+const D=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const t=T[D.p];const r=document.documentElement.style;
+for(const k of ['bg1','bg2','txt','txt2','acc','line','glow'])r.setProperty('--'+k,t[k]);
+document.body.style.background=`radial-gradient(ellipse at 50% 28%,${t.bg2},${t.bg1} 72%)`;
+const sp=document.getElementById('sp');let s=7;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};
+for(let i=0;i<24;i++){const e=document.createElement('div');e.className='spark';e.style.left=(60+rnd()*940)+'px';e.style.top=(80+rnd()*1700)+'px';e.style.animationDelay=(-rnd()*4)+'s';sp.appendChild(e)}
+const W=D.hook.split(' ').map((w,i)=>`<span style="animation-delay:${(0.8+i*0.17).toFixed(2)}s">${w}</span>`).join(' ');
+const n=D.hook.split(' ').length;const t0=0.8+n*0.17+0.3;
+const chips=(D.chips||[]).map((c,i)=>`<span class="chip" style="animation-delay:${(t0+0.7+i*0.2).toFixed(2)}s">${c}</span>`).join('');
+const tq=Math.max(4.2,t0+1.4+(D.chips||[]).length*0.2);
+document.getElementById('root').innerHTML=`${D.ex?`<div class="ex">${D.ex}</div>`:''}<div class="wrap">
+<div class="brand">${t.ic}<div class="bn">${t.name}</div></div>
+<div class="kick">${D.kick}</div><h1>${W}</h1>
+<p class="sub" style="animation-delay:${t0.toFixed(2)}s">${D.sub}</p><div class="chips">${chips}</div></div>
+<div class="qrzone"><div class="card" style="animation-delay:${tq.toFixed(2)}s"><img src="file:///home/claude/tk/qr/${D.qr||D.p}.png"><div class="shine"></div></div>
+<div class="cta" style="animation-delay:${(tq+0.6).toFixed(2)}s"><div class="arrow">◀</div><div class="c1">${D.cta}</div><div class="c2">${D.url}</div></div></div>
+<div class="foot" style="animation-delay:${(tq+1).toFixed(2)}s">${D.foot||''}</div>`;
+</script></body></html>
